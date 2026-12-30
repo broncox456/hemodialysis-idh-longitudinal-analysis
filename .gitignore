@@ -10,3 +10,8 @@ results/local_clinical*/
 results/synthetic*/
 __pycache__/
 .venv/
+
+results/historical_simulation_run*/
+results/local_clinical_hemobp*/
+*.zip
+*.pdf

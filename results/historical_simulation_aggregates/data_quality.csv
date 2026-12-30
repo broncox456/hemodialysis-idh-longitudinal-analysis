@@ -1,2 +1,2 @@
 raw_sessions,duplicate_exact,unique_sessions,unique_patients,missing_recorded_flag,missing_nadir_endpoint,missing_idwg_sessions,patients_all_idwg_missing,unknown_access_sessions,unknown_sex_sessions,stored_min_sys_differs_from_observed_intradialytic_nadir,recorded_ufr_within_0_15_of_programmed_uf_over_observed_duration,source_label
-415,0,415,55,0,0,21,3,0,0,189,415,local-clinical
+415,0,415,55,0,0,21,3,0,0,189,415,historical-simulation

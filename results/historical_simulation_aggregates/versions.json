@@ -1,5 +1,5 @@
 {
-  "source_label": "local-clinical",
+  "source_label": "historical-simulation",
   "versions": {
     "pandas": "2.2.3",
     "numpy": "2.1.3",

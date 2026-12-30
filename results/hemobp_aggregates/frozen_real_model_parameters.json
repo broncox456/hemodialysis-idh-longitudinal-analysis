@@ -1,0 +1,89 @@
+{
+  "start_SBP_only": {
+    "features": [
+      "baseline_sbp"
+    ],
+    "transformed_features": [
+      "baseline_sbp"
+    ],
+    "imputation_medians": [
+      144.0
+    ],
+    "missing_indicator_indices": [],
+    "scaler_mean": [
+      144.6103263601227
+    ],
+    "scaler_scale": [
+      23.81339908039698
+    ],
+    "coefficients": [
+      -0.3584021919172358
+    ],
+    "intercept": -2.4401518411834004,
+    "C": 1.0
+  },
+  "extended_baseline": {
+    "features": [
+      "baseline_sbp",
+      "baseline_dbp",
+      "age",
+      "male",
+      "diabetes",
+      "weight_excess_pct"
+    ],
+    "transformed_features": [
+      "baseline_sbp",
+      "baseline_dbp",
+      "age",
+      "male",
+      "diabetes",
+      "weight_excess_pct",
+      "missingindicator_baseline_dbp",
+      "missingindicator_weight_excess_pct"
+    ],
+    "imputation_medians": [
+      144.0,
+      68.0,
+      66.0,
+      0.0,
+      0.0,
+      3.888888888888885
+    ],
+    "missing_indicator_indices": [
+      1,
+      5
+    ],
+    "scaler_mean": [
+      144.6103263601227,
+      69.08227464166248,
+      65.9246581278056,
+      0.479349012946947,
+      0.4917066745238054,
+      4.193948494857637,
+      0.0014905454356379014,
+      0.0018198519853718565
+    ],
+    "scaler_scale": [
+      23.81339908039698,
+      13.772661175514394,
+      12.691802465246171,
+      0.49957335470752906,
+      0.4999312160213101,
+      2.414497539465895,
+      0.03857879871046014,
+      0.04262088835445825
+    ],
+    "coefficients": [
+      -0.5285867428952283,
+      0.05410178611981631,
+      -0.07643935211891596,
+      -0.28664616141294547,
+      0.2653203993450009,
+      0.42639861423545683,
+      0.048035103503337936,
+      0.0649678257796774
+    ],
+    "intercept": -2.5794828575320263,
+    "C": 1.0
+  }
+}

@@ -1,90 +1,65 @@
-> **Data provenance correction (30 December 2026):** The historical workbook matches an explicitly simulated and modelled example created for methodological development (55 patients, 415 sessions, 44.8% generated flag). The original unmodified clinical records are not established. Accordingly, the results below are **simulation-based demonstrations, not clinical research findings**. See [provenance and correction](docs/PROVENANCE_CORRECTION.md). An independent analysis using public clinical sources is being developed separately.
-
-# Intradialytic hypotension: longitudinal hemodialysis analysis
+# Intradialytic hypotension: clinical prediction and reproducibility
 
 **Cristian Arias, MD**
 Internal Medicine & Nephrology · MSc in Bioinformatics
 
-A methodological analysis of simulated repeated hemodialysis sessions, revisited to distinguish the recorded hypotension indicator from an objectively measured low intradialytic systolic blood pressure (SBP). The focus is on outcome definition, patient-level dependence, and clinically interpretable validation rather than a complex predictive algorithm.
+A patient-clustered, privacy-conscious study of subsequent low systolic blood pressure during maintenance hemodialysis using the publicly available HEMOBP clinical cohort. The project separates measured outcomes, simulated demonstrations, and genuine held-out performance.
 
-## Clinical question and cohort
+## Clinical study: HEMOBP
 
-The source workbook contains 415 modelled dialysis sessions representing 55 simulated patients. The original complete-case analysis included 394 sessions from 52 patients; 21 sessions with missing interdialytic weight gain (IDWG) had valid outcome observations and are retained for the revised denominator.
+The clinical source is [Lin et al., Scientific Data (2019)](https://doi.org/10.1038/s41597-019-0319-8), [HEMOBP v3](https://doi.org/10.6084/m9.figshare.6260654.v3), MacKay Memorial Hospital, Taiwan. The public files contain 165,986 session records and 4.37 million machine measurements. Session linkage, measurement timing and valid follow-up criteria yielded **104,032 eligible sessions from 817 patients**. The primary endpoint is observed subsequent systolic BP <90 mm Hg after a valid start-of-treatment measurement ≥90 mm Hg (8,575 events; 8.24%). This is an objective BP threshold, not symptom-adjudicated IDH.
 
-| Measure | Sessions | Events | Rate (patient-cluster bootstrap 95% CI) |
+| Dataset partition | Sessions | Patients | Events |
 | --- | ---: | ---: | ---: |
-| Source-recorded probable IDH | 415 | 186 | 44.8% (40.2–49.5%) |
-| Observed intradialytic SBP nadir <90 mmHg | 415 | 39 | 9.4% (7.0–11.8%) |
-| Historical complete-case source flag | 394 | 170 | 43.1% (38.8–47.4%) |
+| Earlier development sessions | 57,697 | 598 | 4,853 |
+| Later sessions, entirely held-out patients | 6,487 | 75 | 409 |
+| Earlier sessions, held-out patients | 20,566 | 201 | 1,932 |
 
-![Recorded probable flag and observed low systolic BP](results/clinical_aggregates/endpoint_rates.png)
+The remaining sessions are not used for fitting or evaluation. The two held-out sets are different time windows and may contain some of the same reserved patients. Neither contains a development patient. The primary test is both patient-disjoint and chronologically later than development.
 
-The source binary flag has no documented operational formula in the workbook. The observed nadir is recalculated from scheduled intradialytic measurements, and is not assumed to be identical to symptomatic or intervention-defined hypotension. Only 15 sessions met both endpoints. The recalculated nadir also differed from the stored minimum-SBP field in 189 sessions. These findings limit interpretation of the original label and are reported rather than reconciled by changing the outcome definition retrospectively.
+## Locked clinical-model evaluation
 
-## Methods
+Fixed regularized logistic regression, with development-only imputation and scaling, compared starting SBP alone with a six-variable baseline model. No follow-up blood pressure, interventions, actual session duration or achieved ultrafiltration were used as predictors.
 
-- Validate unique patient/session keys, binary outcomes and numerical inputs; distinguish unknown access from fistula. Normalize catheter subtypes and retain missing IDWG explicitly.
-- Estimate rates by resampling whole patients. Fit population-averaged logistic generalized estimating equations (GEE) with exchangeable within-patient correlation and bias-reduced covariance.
-- Exclude outcome-dependent variables (nadir, saline rescue, intradialytic blood pressure drop, realized session duration) from candidate pretreatment prediction. Recorded UFR incorporates programmed UF and realized session duration, so it is descriptive; programmed UF per dry body weight is the recorded prescription exposure used in the models.
-- Evaluate a fixed regularized logistic model using five patient-held-out folds. All preprocessing occurs within training folds. Evaluate calibration and Brier score, not only AUROC. Benchmark against fold-trained prevalence and, in a labeled post-hoc comparison, pre-session SBP alone.
-- Treat standardized clustering as an exploratory description of patient averages, not prospective risk phenotyping. Assess separation and bootstrap stability.
+| Model, later patient-held-out set | AUROC (95% conditional CI) | Brier score |
+| --- | ---: | ---: |
+| Clinical starting SBP only | 0.655 (0.586–0.719) | 0.0581 |
+| Clinical extended baseline | 0.636 (0.552–0.708) | 0.0619 |
+| Simulation-trained SBP model, real-cohort transport test | 0.655 (0.586–0.719) | 0.0672 |
+| Development prevalence reference | — | 0.0595 |
 
-## Findings
+![Clinical-model evaluation in later held-out patients](results/hemobp_aggregates/clinical_heldout_validation.png)
 
-### Associations depend on the outcome definition
+The simple **clinically trained** model shows modest discrimination and somewhat better Brier score than the prevalence reference. Added variables did not improve performance in the primary later test, despite better AUROC in the earlier reserved-patient set. The simulation-origin model had the same AUROC because its single-predictor ranking is monotonic, but markedly worse calibrated probabilities. The results do not support a clinical alert tool without further independent-institution validation.
 
-In the GEE model for the recorded probable-IDH flag, none of the prespecified factors showed a statistically clear association. For example, catheter access versus fistula had an adjusted OR of 0.94 (95% CI 0.52–1.68). This is uncertainty, not evidence that catheter use or dialysis prescriptions have no effect.
+[Methods and detailed results](docs/HEMOBP_RESULTS.md) · [Primary and secondary validation results](results/hemobp_aggregates/clinical_validation_metrics.csv) · [Prespecified protocol](docs/HEMOBP_PROTOCOL.md) · [Frozen real-model parameters](results/hemobp_aggregates/frozen_real_model_parameters.json)
 
-The reduced model for observed SBP nadir <90 had an adjusted OR of 0.22 (95% CI 0.16–0.32) per 10 mm Hg higher pre-session systolic BP. Because the endpoint is an absolute pressure threshold, this association is physiologically expected. The models cannot establish the relative causal contribution of patient-level versus dialysis-session factors.
+## Historical simulation: a methodology demonstration
 
-![Patient-clustered estimates for the recorded flag](results/clinical_aggregates/gee_forest.png)
+The original workbook was identified as a simulated/modelled example: 55 fictional patients, 415 sessions, and a generated probable-IDH flag. Its provenance was corrected on 30 December 2026. It was not an independently observed clinical dataset. The exact stochastic label-generation parameters are unavailable, so the flag cannot be treated as a clinical definition.
 
-### Within- and between-patient association
+The historical example demonstrates access-label harmonization, patient-clustered GEE, grouped cross-validation, descriptive clustering and outcome auditing. A model evaluated internally in the simulation showed AUROC 0.901 for a recalculated SBP nadir, but only 0.655 on the real clinical cohort, with poor calibration. This is a clear illustration of why synthetic model performance cannot establish clinical efficacy.
 
-An exploratory decomposition separated each patient's mean pre-session SBP and programmed UF per dry kg from session-specific deviations around those means. For the observed SBP nadir <90 endpoint, both within-patient pre-session SBP (OR 0.23 per 10 mm Hg, 95% CI 0.16–0.32) and between-patient mean SBP (OR 0.23, 95% CI 0.10–0.51) were associated with lower odds of the observed threshold. For the recorded flag, neither component showed a statistically clear association. This argues against asserting that instability is predominantly patient-level or session-level. The exploratory UF estimates had particularly wide within-patient intervals. Patient means use all observed sessions and are not prospective predictors. The analysis was added after the primary models, not used to select them.
+[Provenance correction](docs/PROVENANCE_CORRECTION.md) · [Simulation methodology and results](docs/RESULTS.md) · [Synthetic-only aggregate outputs](results/historical_simulation_aggregates/)
 
-### Internal model validation
+## Reproduce the analysis
 
-| Outcome | Model AUROC (conditional 95% CI) | Model Brier | Prevalence Brier | Post-hoc pre-SBP only AUROC |
-| --- | ---: | ---: | ---: | ---: |
-| Recorded probable IDH | 0.458 (0.405–0.515) | 0.258 | 0.249 | 0.446 |
-| Observed nadir <90 | 0.885 (0.838–0.928) | 0.064 | 0.086 | 0.901 |
-
-![Patient-held-out validation](results/clinical_aggregates/held_out_validation.png)
-
-All 55 patients are held out once across five folds. The source flag model is worse than the prevalence reference by Brier score. The model for observed low SBP has good internal discrimination, but pre-session SBP alone performed at least as well in the same split scheme (AUROC 0.901, Brier 0.063). Thus no incremental value from the multivariable model is demonstrated. Confidence intervals resample patients' held-out predictions, conditional on the fitted models. External validation was not performed.
-
-The historical point score, after correcting catheter classification and requiring complete predictors, has a descriptive AUROC of 0.535 for the recorded flag. It is not recommended for clinical use.
-
-### Exploratory patient-level grouping
-
-Standardizing five retrospective features and comparing k = 2–4 favored k = 2 (silhouette 0.276; 25 and 30 patients). Bootstrap assignment stability was mixed (median adjusted Rand index 0.79, 2.5th percentile 0.19). The clusters describe this sample's blood-pressure changes, recorded events, and rescue interventions; they do not establish distinct biological phenotypes or independent clinical risk classes.
-
-![Aggregate profiles of exploratory groups](results/clinical_aggregates/cluster_profiles.png)
-
-## Reproducing the workflow
-
-Python 3 with the package versions in [requirements.txt](requirements.txt). The real workbook and original repository history are private; neither individual rows nor identifiable or pseudonymized clinical files are distributed. The synthetic generator creates fictional sessions independently of the clinical data for a fully executable demonstration.
+Install the versions listed in [requirements.txt](requirements.txt) in Python. Download the three HEMOBP files from [the official research dataset](https://doi.org/10.6084/m9.figshare.6260654.v3) into a local ignored directory. Expected URLs and MD5 hashes are provided in [source manifest](results/hemobp_aggregates/source_manifest.csv).
 
 ```bash
-python -m venv .venv
-# Activate .venv for your operating system.
 pip install -r requirements.txt
-python scripts/generate_synthetic.py --output data/synthetic_demo.xlsx
 python -m unittest discover -s tests -v
-python scripts/analyze_idh.py --input data/synthetic_demo.xlsx --output results/synthetic_demo --source-label synthetic
-python scripts/benchmark_sbp.py --input data/synthetic_demo.xlsx --output results/synthetic_demo/posthoc_pre_sbp_benchmark.csv
-python scripts/within_between.py --input data/synthetic_demo.xlsx --output results/synthetic_demo/within_between_exploratory.csv
+python scripts/analyze_hemobp.py --data-dir data/external_public --output results/local_clinical_hemobp
 ```
 
-The committed [historical simulated-example aggregates](results/clinical_aggregates/) retain a legacy directory name; they are **not clinical estimates**. They are separate from the new, independently generated demonstration outputs. For the actual analysis, an authorized user runs the same entry point with a local workbook path and an untracked output directory using `--source-label local-clinical`. The synthetic data reproduce the workflow, not the clinical estimates.
+An optional `--simulated-example PATH` adds the simulation-to-real transport test; the clinical workflow does not require the historical workbook. A separate fictional example can be generated locally and analyzed with `scripts/generate_synthetic.py` and `scripts/analyze_idh.py --source-label synthetic`. No patient-level clinical or historical modelled files are included or redistributed. Two independent runs produced identical key clinical tables and frozen model parameters; six tests passed.
 
-[Analysis plan](docs/ANALYSIS_PLAN.md) · [Detailed findings and limitations](docs/RESULTS.md) · [Data dictionary and privacy](docs/DATA_DICTIONARY.md)
+## Institutional external validation
 
-## Limitations and use
+The source-cohort holdout protects against patient leakage and uses future dates, but it is still a single institution. No independent second comparable clinical dataset with the required beginning-of-treatment and serial SBP measurements was verified. The alternative open Spanish dataset provides a different label and a single SBP scalar. A [locked external-validation protocol and adapter](docs/EXTERNAL_VALIDATION.md) are available for an authorized independent clinical cohort without model retraining.
 
-Single-center retrospective sample, short observation period, unverified recorded endpoint operational definition and covariate timestamps, few nadir events, incomplete clinical ascertainment, no independent validation or prospective calibration. The source workbook is a modelled example; its values must not be interpreted as clinical records. The analysis does not establish causality, prescribe a dialysis regimen, or validate a clinical decision tool. Code and aggregate evidence are intended for methodological review. No patient records should be uploaded to the repository.
+## Limits and ethics
 
-**References:** [KDIGO dialysis blood pressure and volume management conference report (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7215236/); [Flythe et al., association of mortality risk with IDH definitions (2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4341481/); [TRIPOD+AI reporting guidance](https://www.tripod-statement.org/).
+The Taiwan study's underlying IRB and consent are described in its original paper. This project is secondary analysis, not an original clinical trial or a clinical decision-support system. Session linkage, irregular timing, selection for completed follow-up, exclusion of baseline hypotension, method heterogeneity and moderate discrimination constrain transportability. Patient codes, dates, individual pressures and predictions are processed locally and never published. The code was developed with AI-assisted implementation and documentation; results are generated from and checked against the public source. The prior simulated workbook stays private.
 
-The revision used AI-assisted coding and documentation; the numerical results were generated and verified locally.
+**Clinical references:** [KDIGO dialysis blood pressure and volume management (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7215236/) · [Flythe et al., IDH definitions and mortality (2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4341481/) · [TRIPOD+AI](https://www.tripod-statement.org/).

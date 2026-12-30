@@ -1,0 +1,8 @@
+stage,records_or_sessions,patients
+source_dialysis_records,165986,1072
+source_machine_measurements,4366298,1072
+unique_dialysis_patient_days,165840,944
+matched_unique_machine_patient_days,110782,845
+eligible_initial_sbp_and_time,107078,838
+no_substantial_elapsed_reset,106702,838
+primary_eligible_sessions,104032,817

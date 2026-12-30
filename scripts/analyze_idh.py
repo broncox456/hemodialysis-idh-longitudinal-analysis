@@ -228,7 +228,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--input",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
-    parser.add_argument("--source-label",choices=["local-clinical","synthetic"],required=True)
+    parser.add_argument("--source-label",choices=["local-clinical","synthetic","historical-simulation"],required=True)
     args=parser.parse_args()
     out=args.output
     if out.exists() and any(out.iterdir()):raise ValueError("Choose empty output directory")
