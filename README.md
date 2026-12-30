@@ -56,7 +56,7 @@ An optional `--simulated-example PATH` adds the simulation-to-real transport tes
 
 ## Institutional external validation
 
-The source-cohort holdout protects against patient leakage and uses future dates, but it is still a single institution. No independent second comparable clinical dataset with the required beginning-of-treatment and serial SBP measurements was verified. The alternative open Spanish dataset provides a different label and a single SBP scalar. A [locked external-validation protocol and adapter](docs/EXTERNAL_VALIDATION.md) are available for an authorized independent clinical cohort without model retraining.
+The source-cohort holdout protects against patient leakage and uses future dates, but it is still a single institution. No independent second comparable clinical dataset with the required beginning-of-treatment and serial SBP measurements was verified. The alternative open Spanish dataset provides a different label and a single SBP scalar; a second public UAE workbook contains only per-patient aggregate event counts. The [source-screening and feasibility assessment](docs/EXTERNAL_COHORT_FEASIBILITY.md) documents why neither source can establish the target institutional validation. A [locked external-validation protocol and adapter](docs/EXTERNAL_VALIDATION.md) are available for an authorized independent clinical cohort without model retraining.
 
 ## Limits and ethics
 

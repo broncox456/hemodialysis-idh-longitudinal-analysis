@@ -2,6 +2,8 @@
 
 The real HEMOBP-based models are fixed in [frozen_real_model_parameters.json](../results/hemobp_aggregates/frozen_real_model_parameters.json). The later patient-held-out HEMOBP results provide an internal temporal/new-patient assessment, not external institutional validation. An independent center must supply legitimately authorized, locally de-identified data.
 
+See the [cohort feasibility assessment and collection specification](EXTERNAL_COHORT_FEASIBILITY.md) for screened sources, required approvals and the session-level extraction format.
+
 Prepare a private CSV, one eligible patient-session per row, with these columns:
 
 - `pid`: pseudonymous patient-group key; `session_id`: unique session key within patient. Neither is exported.
