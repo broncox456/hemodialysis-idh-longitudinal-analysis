@@ -1,3 +1,5 @@
+> **Subsequent provenance correction:** This historical plan was executed on a simulated/modelled example, not an independently verified clinical cohort. See [correction](PROVENANCE_CORRECTION.md).
+
 # Analysis plan — retrospective hemodialysis sessions
 
 Prepared after reviewing the source schema and historical code, before fitting association or validation models.

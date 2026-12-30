@@ -1,3 +1,5 @@
+> **Simulation-only results.** See [provenance correction](PROVENANCE_CORRECTION.md). All numerical findings below describe an artificially modelled workbook, not clinical patients or measured treatment outcomes.
+
 # Corrected analysis: findings and interpretation
 
 ## Data integrity

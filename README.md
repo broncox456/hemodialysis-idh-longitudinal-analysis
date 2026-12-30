@@ -1,13 +1,15 @@
+> **Data provenance correction (30 December 2026):** The historical workbook matches an explicitly simulated and modelled example created for methodological development (55 patients, 415 sessions, 44.8% generated flag). The original unmodified clinical records are not established. Accordingly, the results below are **simulation-based demonstrations, not clinical research findings**. See [provenance and correction](docs/PROVENANCE_CORRECTION.md). An independent analysis using public clinical sources is being developed separately.
+
 # Intradialytic hypotension: longitudinal hemodialysis analysis
 
 **Cristian Arias, MD**
 Internal Medicine & Nephrology · MSc in Bioinformatics
 
-A retrospective analysis of repeated hemodialysis sessions, revisited to distinguish the recorded hypotension indicator from an objectively measured low intradialytic systolic blood pressure (SBP). The focus is on outcome definition, patient-level dependence, and clinically interpretable validation rather than a complex predictive algorithm.
+A methodological analysis of simulated repeated hemodialysis sessions, revisited to distinguish the recorded hypotension indicator from an objectively measured low intradialytic systolic blood pressure (SBP). The focus is on outcome definition, patient-level dependence, and clinically interpretable validation rather than a complex predictive algorithm.
 
 ## Clinical question and cohort
 
-The source workbook contains 415 dialysis sessions from 55 patients at one center. The original complete-case analysis included 394 sessions from 52 patients; 21 sessions with missing interdialytic weight gain (IDWG) had valid outcome observations and are retained for the revised denominator.
+The source workbook contains 415 modelled dialysis sessions representing 55 simulated patients. The original complete-case analysis included 394 sessions from 52 patients; 21 sessions with missing interdialytic weight gain (IDWG) had valid outcome observations and are retained for the revised denominator.
 
 | Measure | Sessions | Events | Rate (patient-cluster bootstrap 95% CI) |
 | --- | ---: | ---: | ---: |
@@ -75,13 +77,13 @@ python scripts/benchmark_sbp.py --input data/synthetic_demo.xlsx --output result
 python scripts/within_between.py --input data/synthetic_demo.xlsx --output results/synthetic_demo/within_between_exploratory.csv
 ```
 
-The committed [clinical aggregates](results/clinical_aggregates/) are explicitly separate from synthetic demonstration outputs. For the actual analysis, an authorized user runs the same entry point with a local workbook path and an untracked output directory using `--source-label local-clinical`. The synthetic data reproduce the workflow, not the clinical estimates.
+The committed [historical simulated-example aggregates](results/clinical_aggregates/) retain a legacy directory name; they are **not clinical estimates**. They are separate from the new, independently generated demonstration outputs. For the actual analysis, an authorized user runs the same entry point with a local workbook path and an untracked output directory using `--source-label local-clinical`. The synthetic data reproduce the workflow, not the clinical estimates.
 
 [Analysis plan](docs/ANALYSIS_PLAN.md) · [Detailed findings and limitations](docs/RESULTS.md) · [Data dictionary and privacy](docs/DATA_DICTIONARY.md)
 
 ## Limitations and use
 
-Single-center retrospective sample, short observation period, unverified recorded endpoint operational definition and covariate timestamps, few nadir events, incomplete clinical ascertainment, no independent validation or prospective calibration. The source workbook is clinician-provided and its collection provenance and ethics approval are not independently verified here. The analysis does not establish causality, prescribe a dialysis regimen, or validate a clinical decision tool. Code and aggregate evidence are intended for methodological review. No patient records should be uploaded to the repository.
+Single-center retrospective sample, short observation period, unverified recorded endpoint operational definition and covariate timestamps, few nadir events, incomplete clinical ascertainment, no independent validation or prospective calibration. The source workbook is a modelled example; its values must not be interpreted as clinical records. The analysis does not establish causality, prescribe a dialysis regimen, or validate a clinical decision tool. Code and aggregate evidence are intended for methodological review. No patient records should be uploaded to the repository.
 
 **References:** [KDIGO dialysis blood pressure and volume management conference report (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7215236/); [Flythe et al., association of mortality risk with IDH definitions (2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4341481/); [TRIPOD+AI reporting guidance](https://www.tripod-statement.org/).
 
