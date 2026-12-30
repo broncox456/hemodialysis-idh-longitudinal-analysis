@@ -1,0 +1,17 @@
+endpoint,metric,value,conditional_CI_low,conditional_CI_high,sessions,patients,events,model
+recorded_idh,AUROC,0.4461074329717801,0.3962012425085361,0.4989353437454703,415,55,186,pre_sbp_only_posthoc
+recorded_idh,average_precision,0.4149775504904225,0.36182670854597665,0.48182828912011527,415,55,186,pre_sbp_only_posthoc
+recorded_idh,Brier,0.25010887512364044,0.24505942797067837,0.25564910741639346,415,55,186,pre_sbp_only_posthoc
+recorded_idh,reference_Brier,0.24898667160196938,,,415,55,186,pre_sbp_only_posthoc
+recorded_idh,reference_average_precision,0.42138956608447475,,,415,55,186,pre_sbp_only_posthoc
+recorded_idh,mean_predicted,0.4486462428899095,,,415,55,186,pre_sbp_only_posthoc
+recorded_idh,calibration_intercept,-0.5996456352211305,,,415,55,186,pre_sbp_only_posthoc
+recorded_idh,calibration_slope,-1.8865834132153236,,,415,55,186,pre_sbp_only_posthoc
+nadir90,AUROC,0.9011524822695035,0.8613304985867187,0.9370181716087141,415,55,39,pre_sbp_only_posthoc
+nadir90,average_precision,0.5052727024985576,0.3562220623020946,0.6578915343736349,415,55,39,pre_sbp_only_posthoc
+nadir90,Brier,0.06278284599095302,0.048195440206607064,0.076955210610076,415,55,39,pre_sbp_only_posthoc
+nadir90,reference_Brier,0.08560154619283329,,,415,55,39,pre_sbp_only_posthoc
+nadir90,reference_average_precision,0.07924992895975848,,,415,55,39,pre_sbp_only_posthoc
+nadir90,mean_predicted,0.09432850579786693,,,415,55,39,pre_sbp_only_posthoc
+nadir90,calibration_intercept,0.04734600493551125,,,415,55,39,pre_sbp_only_posthoc
+nadir90,calibration_slope,1.0366370411097943,,,415,55,39,pre_sbp_only_posthoc

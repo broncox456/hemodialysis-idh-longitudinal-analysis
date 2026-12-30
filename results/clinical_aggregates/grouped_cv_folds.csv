@@ -1,0 +1,11 @@
+endpoint,fold,train_patients,test_patients,test_sessions,test_events,patient_overlap
+recorded_idh,1,44,11,82,35,0
+recorded_idh,2,44,11,83,33,0
+recorded_idh,3,44,11,83,46,0
+recorded_idh,4,44,11,83,36,0
+recorded_idh,5,44,11,84,36,0
+nadir90,1,44,11,81,8,0
+nadir90,2,44,11,84,12,0
+nadir90,3,44,11,84,8,0
+nadir90,4,44,11,82,5,0
+nadir90,5,44,11,84,6,0

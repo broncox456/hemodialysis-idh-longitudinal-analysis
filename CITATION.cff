@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the repository and the linked clinical-methodology references when using this work."
+title: "Intradialytic hypotension: longitudinal hemodialysis analysis"
+authors:
+  - family-names: Arias Ramírez
+    given-names: Cristian Alberto
+date-released: 2026-12-30
+version: 1.0.0
+url: "https://github.com/broncox456/hemodialysis-idh-longitudinal-analysis"
+type: software

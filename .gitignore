@@ -1,0 +1,12 @@
+data/
+*.xlsx
+*.xls
+*.parquet
+*.pickle
+*.pkl
+*.db
+*.sqlite
+results/local_clinical*/
+results/synthetic*/
+__pycache__/
+.venv/
